@@ -1,0 +1,126 @@
+<%# [ВЛАСНИЙ КОД] Головна сторінка в стилі «розкішна парфумерія» (SRS 4.1.1) %>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Натурально · Розкішно · Позачасово</p>
+      <h1>The Art of<br><span>Fragrance</span></h1>
+      <p class="hero-lead">Оригінальна парфумерія світових і нішевих брендів: Kilian, Prada, Valentino, Yves Saint Laurent, Room 1015, 27 87 та інших. Оплата при отриманні або карткою.</p>
+      <%= link_to "Дослідити колекцію", products_path, class: "btn btn-gold" %>
+    </div>
+    <% if @featured %>
+      <div class="hero-visual">
+        <%= link_to product_path(@featured), "aria-label": "#{@featured.brand.name} #{@featured.name}" do %>
+          <%= product_image(@featured, size: "hero") %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap features-row">
+    <div><strong>Оригінальна продукція</strong><span>Безпечно та справжньо</span></div>
+    <div><strong>Стійкі аромати</strong><span>Шлейф, що залишається з вами</span></div>
+    <div><strong>Зручна оплата</strong><span>При отриманні або карткою</span></div>
+    <div><strong>Доставка по Україні</strong><span>Нова пошта, Укрпошта, кур'єр</span></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Категорії</h2>
+  <div class="cat-grid">
+    <%= link_to "Жіночі", products_path(gender: ["female"]), class: "cat" %>
+    <%= link_to "Чоловічі", products_path(gender: ["male"]), class: "cat" %>
+    <%= link_to "Унісекс", products_path(gender: ["unisex"]), class: "cat" %>
+    <%= link_to "Набори", products_path(kind: "set"), class: "cat" %>
+  </div>
+</section>
+
+<section class="dark-band ingredients">
+  <div class="wrap ingredients-grid">
+    <div>
+      <p class="eyebrow">Створено природою</p>
+      <h2 class="section-title light">Преміальні<br>інгредієнти</h2>
+      <p class="light-text">Ми обираємо ароми, у складі яких найкращі природні ноти: від болгарської троянди до мадагаскарської ванілі та італійського бергамоту.</p>
+      <%= link_to "Дослідити аромати", products_path, class: "btn btn-outline" %>
+    </div>
+    <div class="ingredient-row">
+      <div class="ingredient"><span class="orb orb-rose"></span>Троянда</div>
+      <div class="ingredient"><span class="orb orb-vanilla"></span>Ваніль</div>
+      <div class="ingredient"><span class="orb orb-bergamot"></span>Бергамот</div>
+      <div class="ingredient"><span class="orb orb-amber"></span>Амбра</div>
+      <div class="ingredient"><span class="orb orb-sandal"></span>Сандал</div>
+      <div class="ingredient"><span class="orb orb-jasmine"></span>Жасмин</div>
+    </div>
+  </div>
+</section>
+
+<section class="profiles-band">
+  <div class="wrap profiles-head">
+    <div>
+      <p class="eyebrow">Ольфакторні родини</p>
+      <h2 class="section-title">Знайдіть свій<br>фірмовий аромат</h2>
+      <p class="light-text">Кожна родина розповідає свою історію: від ніжних квітів до теплих східних акордів і свіжих цитрусів.</p>
+      <%= link_to "Усі аромати", products_path, class: "btn" %>
+    </div>
+    <div class="profiles">
+      <%= link_to products_path(family: "Квіткові"), class: "profile-card profile-floral" do %>
+        <span class="profile-art"></span>
+        <h3>Квіткові</h3>
+        <p><strong>Верхні:</strong> бергамот, мандарин<br><strong>Серце:</strong> троянда, жасмин, півонія<br><strong>База:</strong> мускус, амбра</p>
+        <em>Романтичний і ніжний</em>
+      <% end %>
+      <%= link_to products_path(family: "Східні"), class: "profile-card profile-oriental" do %>
+        <span class="profile-art"></span>
+        <h3>Східні</h3>
+        <p><strong>Верхні:</strong> шафран, перець<br><strong>Серце:</strong> жасмин, спеції<br><strong>База:</strong> пачулі, ваніль, амбра</p>
+        <em>Насичений і спокусливий</em>
+      <% end %>
+      <%= link_to products_path(family: "Цитрусові"), class: "profile-card profile-citrus" do %>
+        <span class="profile-art"></span>
+        <h3>Цитрусові</h3>
+        <p><strong>Верхні:</strong> лимон, бергамот, грейпфрут<br><strong>Серце:</strong> неролі<br><strong>База:</strong> кедр, білий мускус</p>
+        <em>Свіжий і бадьорий</em>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="section-title">Бестселери</h2>
+    <%= link_to "Дивитись усе →", products_path(sort: "rating") %>
+  </div>
+  <div class="grid">
+    <%= render partial: "shared/product_card", collection: @popular, as: :product %>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="section-title">Новинки</h2>
+    <%= link_to "Дивитись усе →", products_path %>
+  </div>
+  <div class="grid">
+    <%= render partial: "shared/product_card", collection: @new_products, as: :product %>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Бренди</h2>
+  <div class="brand-list">
+    <% @brands.each do |brand| %>
+      <%= link_to brand.name, products_path(brand_id: brand.id), class: "brand-chip" %>
+    <% end %>
+  </div>
+</section>
+
+<section class="dark-band contact-band">
+  <div class="wrap contact-band-row">
+    <div>
+      <h2 class="section-title light">Потрібна порада щодо аромату?</h2>
+      <p class="light-text">Напишіть нам, і ми допоможемо обрати парфуми під ваш характер або для подарунка.</p>
+    </div>
+    <%= link_to "Написати нам", contact_path, class: "btn btn-gold" %>
+  </div>
+</section>

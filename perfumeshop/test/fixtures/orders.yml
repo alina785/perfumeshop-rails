@@ -1,0 +1,33 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  number: MyString
+  status: MyString
+  contact_name: MyString
+  contact_phone: MyString
+  contact_email: MyString
+  delivery_type: MyString
+  city: MyString
+  delivery_point: MyString
+  payment_method: MyString
+  shipping_cost: 9.99
+  total: 9.99
+  comment: MyText
+  paid: false
+
+two:
+  user: two
+  number: MyString
+  status: MyString
+  contact_name: MyString
+  contact_phone: MyString
+  contact_email: MyString
+  delivery_type: MyString
+  city: MyString
+  delivery_point: MyString
+  payment_method: MyString
+  shipping_cost: 9.99
+  total: 9.99
+  comment: MyText
+  paid: false

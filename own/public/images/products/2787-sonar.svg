@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="27 87 Sónar">
+  <defs>
+    <linearGradient id="2787-sonar-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f6f3"/>
+      <stop offset="100%" stop-color="#eceae4"/>
+    </linearGradient>
+    <linearGradient id="2787-sonar-liq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e7b56"/>
+      <stop offset="100%" stop-color="#594129"/>
+    </linearGradient>
+    <linearGradient id="2787-sonar-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#2787-sonar-bg)"/>
+  <g transform="translate(200 250) scale(1.06) translate(-200 -250)">
+    <ellipse cx="200" cy="416" rx="82" ry="10" fill="#2a1a14" opacity=".13"/>
+        <rect x="184" y="132" width="32" height="20" rx="3" fill="#c19a5b"/>
+        <rect x="162" y="86" width="76" height="48" rx="7" fill="#211b15"/>
+        <rect x="138" y="152" width="124" height="252" rx="12" fill="url(#2787-sonar-liq)" stroke="#d6cbb9" stroke-width="2"/>
+        <rect x="138" y="152" width="124" height="252" rx="12" fill="url(#2787-sonar-glass)" opacity=".38"/>
+        <rect x="150" y="236" width="100" height="52" rx="5" fill="#ffffff" opacity=".94" stroke="#e5dac8"/>
+        <text x="200" y="257" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#241a14" letter-spacing="2">27 87</text>
+        <text x="200" y="274" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#241a14" opacity=".85">SÓNAR</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<%# [ВЛАСНИЙ КОД] Форма товару з вкладеними об'ємами (accepts_nested_attributes_for) %>
+<%= form_with model: [:admin, @product], class: "form" do |f| %>
+  <% if @product.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <ul><% @product.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+    </div>
+  <% end %>
+
+  <%= f.label :brand_id, "Бренд" %>
+  <%= f.collection_select :brand_id, Brand.order(:name), :id, :name %>
+  <%= f.label :name, "Назва" %>
+  <%= f.text_field :name %>
+  <%= f.label :gender, "Стать" %>
+  <%= f.select :gender, Product::GENDERS.invert.to_a %>
+  <%= f.label :kind, "Тип" %>
+  <%= f.select :kind, Product::KINDS.invert.to_a %>
+  <%= f.label :family, "Родина аромату" %>
+  <%= f.select :family, Product::FAMILIES, include_blank: true %>
+  <%= f.label :description, "Опис" %>
+  <%= f.text_area :description, rows: 3 %>
+  <%= f.label :notes_top, "Верхні ноти" %>
+  <%= f.text_field :notes_top %>
+  <%= f.label :notes_heart, "Серцеві ноти" %>
+  <%= f.text_field :notes_heart %>
+  <%= f.label :notes_base, "Базові ноти" %>
+  <%= f.text_field :notes_base %>
+  <%= f.label :image_url, "Посилання на зображення (необов'язково)" %>
+  <%= f.text_field :image_url, placeholder: "/images/products/kilian-angels-share.jpg" %>
+  <p class="muted">Файл із зображенням покладіть у папку public/images/products і вкажіть шлях, наприклад /images/products/назва.jpg</p>
+
+  <h3>Об'єми, ціни й залишки</h3>
+  <p class="muted">Рядки без ціни ігноруються.</p>
+  <%= f.fields_for :variants do |vf| %>
+    <div class="variant-row">
+      <%= vf.hidden_field :volume %>
+      <strong><%= vf.object.volume %> мл</strong>
+      <%= vf.label :price, "Ціна, грн" %>
+      <%= vf.number_field :price, step: "0.01", min: 0 %>
+      <%= vf.label :stock, "Залишок" %>
+      <%= vf.number_field :stock, min: 0 %>
+    </div>
+  <% end %>
+
+  <label class="choice"><%= f.check_box :archived %> Архівний товар (не показується в каталозі)</label>
+  <%= f.submit "Зберегти", class: "btn" %>
+  <%= link_to "Скасувати", admin_products_path, class: "btn btn-ghost" %>
+<% end %>

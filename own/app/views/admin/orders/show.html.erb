@@ -1,0 +1,35 @@
+<%# [ВЛАСНИЙ КОД] Деталі замовлення й зміна статусу (BR-08) %>
+<% content_for :title, "Замовлення #{@order.number}" %>
+<div class="wrap narrow">
+  <h1>Замовлення <%= @order.number %></h1>
+  <%= render "shared/admin_nav" %>
+
+  <p>Статус: <%= status_badge(@order.status) %></p>
+  <p><%= @order.contact_name %>, <%= @order.contact_phone %>, <%= @order.contact_email %></p>
+  <p><%= Order::DELIVERY_TYPES[@order.delivery_type] %><% unless @order.pickup? %>: <%= @order.city %>, <%= @order.delivery_point %><% end %> · <%= Order::PAYMENT_METHODS[@order.payment_method] %> (<%= @order.paid ? "оплачено" : "до сплати" %>)</p>
+  <% if @order.comment.present? %><p>Коментар: <%= @order.comment %></p><% end %>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Товар</th><th>Об'єм</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr></thead>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr><td><%= item.product_name %></td><td><%= item.volume %> мл</td><td><%= money(item.price) %></td><td><%= item.quantity %></td><td><%= money(item.line_total) %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p>Доставка: <%= money(@order.shipping_cost) %> · Разом: <strong><%= money(@order.total) %></strong></p>
+
+  <% unless @order.finished? %>
+    <div class="actions">
+      <% if @order.next_status %>
+        <%= button_to "Перевести в «#{Order::STATUSES[@order.next_status]}»", admin_order_path(@order, status: @order.next_status),
+                      method: :patch, class: "btn" %>
+      <% end %>
+      <%= button_to "Скасувати замовлення", admin_order_path(@order, status: "cancelled"), method: :patch, class: "btn btn-ghost",
+                    data: { turbo_confirm: "Скасувати замовлення? Залишки повернуться на склад." } %>
+    </div>
+  <% end %>
+  <p><%= link_to "← До списку замовлень", admin_orders_path %></p>
+</div>

@@ -1,0 +1,31 @@
+<%# [ВЛАСНИЙ КОД] Користувачі й ролі — лише адміністратор (UC-14) %>
+<% content_for :title, "Користувачі й ролі" %>
+<div class="wrap">
+  <h1>Користувачі й ролі</h1>
+  <%= render "shared/admin_nav" %>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Ім'я</th><th>Email</th><th>Роль</th><th>Змінити роль</th></tr></thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td><%= user.id %></td>
+            <td><%= user.full_name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.role %></td>
+            <td class="row-actions">
+              <% if user == current_user %>
+                <span class="muted">це ви</span>
+              <% else %>
+                <% (User::ROLES - [user.role]).each do |role| %>
+                  <%= button_to role, admin_user_path(user, role: role), method: :patch, class: "btn btn-ghost btn-small" %>
+                <% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

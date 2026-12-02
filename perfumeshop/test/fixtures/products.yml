@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  brand: one
+  name: MyString
+  description: MyText
+  gender: MyString
+  kind: MyString
+  family: MyString
+  notes_top: MyString
+  notes_heart: MyString
+  notes_base: MyString
+  image_url: MyString
+  archived: false
+
+two:
+  brand: two
+  name: MyString
+  description: MyText
+  gender: MyString
+  kind: MyString
+  family: MyString
+  notes_top: MyString
+  notes_heart: MyString
+  notes_base: MyString
+  image_url: MyString
+  archived: false

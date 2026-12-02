@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Giorgio Armani Acqua di Giò">
+  <defs>
+    <linearGradient id="armani-acqua-di-gio-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f6f3"/>
+      <stop offset="100%" stop-color="#eceae4"/>
+    </linearGradient>
+    <linearGradient id="armani-acqua-di-gio-liq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7dc79"/>
+      <stop offset="100%" stop-color="#d9a726"/>
+    </linearGradient>
+    <linearGradient id="armani-acqua-di-gio-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#armani-acqua-di-gio-bg)"/>
+  <g transform="translate(200 250) scale(1.06) translate(-200 -250)">
+    <ellipse cx="200" cy="416" rx="82" ry="10" fill="#2a1a14" opacity=".13"/>
+        <rect x="184" y="132" width="32" height="20" rx="3" fill="#c19a5b"/>
+        <rect x="160" y="84" width="80" height="50" rx="7" fill="#262318"/>
+        <rect x="136" y="152" width="128" height="252" rx="14" fill="url(#armani-acqua-di-gio-liq)" stroke="#cfd6de" stroke-width="2"/>
+        <path d="M 136 225 L 182 265 L 264 215 L 264 242 L 182 292 L 136 252 Z" fill="#c19a5b" opacity=".9"/>
+        <rect x="136" y="152" width="128" height="252" rx="14" fill="url(#armani-acqua-di-gio-glass)" opacity=".35"/>
+        <rect x="150" y="295" width="100" height="46" rx="5" fill="#ffffff" opacity=".92" stroke="#e5dac8"/>
+        <text x="200" y="314" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#241a14" letter-spacing="2">GIORGIO ARMANI</text>
+        <text x="200" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#241a14" opacity=".85">ACQUA DI GIÒ</text>
+  </g>
+</svg>

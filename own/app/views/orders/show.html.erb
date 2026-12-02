@@ -1,0 +1,35 @@
+<%# [ВЛАСНИЙ КОД] Підтвердження замовлення / деталі замовлення %>
+<% content_for :title, "Замовлення #{@order.number}" %>
+<div class="wrap narrow">
+  <h1>Замовлення <%= @order.number %></h1>
+  <p>Статус: <%= status_badge(@order.status) %></p>
+  <p>Створено: <%= @order.created_at.strftime("%d.%m.%Y %H:%M") %></p>
+
+  <h3>Контакти</h3>
+  <p><%= @order.contact_name %>, <%= @order.contact_phone %>, <%= @order.contact_email %></p>
+
+  <h3>Отримання та оплата</h3>
+  <p><%= Order::DELIVERY_TYPES[@order.delivery_type] %><% unless @order.pickup? %>: <%= @order.city %>, <%= @order.delivery_point %><% end %></p>
+  <p><%= Order::PAYMENT_METHODS[@order.payment_method] %> — <strong><%= @order.paid ? "оплачено" : "до сплати" %></strong></p>
+  <% if @order.comment.present? %><p>Коментар: <%= @order.comment %></p><% end %>
+
+  <h3>Склад замовлення</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Товар</th><th>Об'єм</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr></thead>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr><td><%= item.product_name %></td><td><%= item.volume %> мл</td><td><%= money(item.price) %></td><td><%= item.quantity %></td><td><%= money(item.line_total) %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p>Доставка: <%= money(@order.shipping_cost) %></p>
+  <p class="total">Разом: <strong><%= money(@order.total) %></strong></p>
+
+  <% if logged_in? && @order.user_id == current_user.id && @order.status == "new" %>
+    <%= button_to "Скасувати замовлення", cancel_order_path(@order), method: :patch, class: "btn btn-ghost",
+                  data: { turbo_confirm: "Скасувати замовлення?" } %>
+  <% end %>
+  <%= link_to "Продовжити покупки", products_path, class: "btn" %>
+</div>

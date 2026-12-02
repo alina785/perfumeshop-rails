@@ -1,0 +1,9 @@
+<% content_for :title, "Бренди" %>
+<div class="wrap">
+  <h1>Бренди</h1>
+  <div class="brand-list">
+    <% @brands.each do |brand| %>
+      <%= link_to "#{brand.name} (#{brand.products.size})", products_path(brand_id: brand.id), class: "brand-chip" %>
+    <% end %>
+  </div>
+</div>

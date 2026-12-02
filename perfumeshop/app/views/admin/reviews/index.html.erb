@@ -1,0 +1,23 @@
+<%# [ВЛАСНИЙ КОД] Модерація відгуків %>
+<% content_for :title, "Відгуки" %>
+<div class="wrap">
+  <h1>Відгуки</h1>
+  <%= render "shared/admin_nav" %>
+
+  <% if @reviews.empty? %><p>Відгуків немає.</p><% end %>
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <strong><%= review.user.full_name %></strong> про «<%= review.product.name %>»
+      <span aria-label="Оцінка"><%= stars(review.rating) %></span>
+      <%= review.approved ? "(опубліковано)" : "(очікує модерації)" %>
+      <p><%= review.body %></p>
+      <div class="row-actions">
+        <% unless review.approved %>
+          <%= button_to "Опублікувати", admin_review_path(review), method: :patch, class: "btn btn-small" %>
+        <% end %>
+        <%= button_to "Видалити", admin_review_path(review), method: :delete, class: "btn btn-ghost btn-small",
+                      data: { turbo_confirm: "Видалити відгук?" } %>
+      </div>
+    </div>
+  <% end %>
+</div>

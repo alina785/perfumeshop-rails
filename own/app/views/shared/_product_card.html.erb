@@ -1,0 +1,20 @@
+<%# [ВЛАСНИЙ КОД] Partial — картка товару, використовується на головній, у каталозі й обраному %>
+<article class="card">
+  <%= link_to product_path(product), class: "card-link" do %>
+    <%= product_image(product) %>
+    <span class="card-brand"><%= product.brand.name %></span>
+    <span class="card-title"><%= product.name %></span>
+  <% end %>
+  <p class="card-meta"><%= Product::KINDS[product.kind] %> · <%= Product::GENDERS[product.gender] %></p>
+  <p class="card-price">від <strong><%= money(product.min_price) %></strong></p>
+  <p class="card-rating">
+    <span aria-label="Рейтинг"><%= stars(product.average_rating) %></span>
+    <%= product.average_rating %>
+  </p>
+  <% unless product.in_stock? %><p class="badge badge-out">Немає в наявності</p><% end %>
+  <% if favorite?(product) %>
+    <%= button_to "♥ В обраному", favorite_path(product.id), method: :delete, class: "btn btn-ghost btn-small" %>
+  <% else %>
+    <%= button_to "♡ В обране", favorites_path(product_id: product.id), method: :post, class: "btn btn-ghost btn-small" %>
+  <% end %>
+</article>

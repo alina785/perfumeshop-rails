@@ -1,0 +1,24 @@
+<%# [ВЛАСНИЙ КОД] Звернення клієнтів із форми зворотного зв'язку %>
+<% content_for :title, "Звернення" %>
+<div class="wrap">
+  <h1>Звернення клієнтів</h1>
+  <%= render "shared/admin_nav" %>
+
+  <% if @messages.empty? %><p>Звернень немає.</p><% end %>
+  <% @messages.each do |message| %>
+    <div class="review">
+      <strong><%= message.name %></strong> · <a href="mailto:<%= message.email %>"><%= message.email %></a>
+      · <%= message.created_at.strftime("%d.%m.%Y %H:%M") %>
+      <%= message.handled ? "(опрацьовано)" : "(нове)" %>
+      <% if message.subject.present? %><p><strong>Тема:</strong> <%= message.subject %></p><% end %>
+      <p><%= message.body %></p>
+      <div class="row-actions">
+        <% unless message.handled %>
+          <%= button_to "Позначити опрацьованим", admin_contact_message_path(message), method: :patch, class: "btn btn-small" %>
+        <% end %>
+        <%= button_to "Видалити", admin_contact_message_path(message), method: :delete, class: "btn btn-ghost btn-small",
+                      data: { turbo_confirm: "Видалити звернення?" } %>
+      </div>
+    </div>
+  <% end %>
+</div>

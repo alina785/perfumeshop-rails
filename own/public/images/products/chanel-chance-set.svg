@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Chanel Chance (подарунковий набір)">
+  <defs>
+    <linearGradient id="chanel-chance-set-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f6f3"/>
+      <stop offset="100%" stop-color="#eceae4"/>
+    </linearGradient>
+    <linearGradient id="chanel-chance-set-liq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7d0dc"/>
+      <stop offset="100%" stop-color="#e4a4b8"/>
+    </linearGradient>
+    <linearGradient id="chanel-chance-set-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#chanel-chance-set-bg)"/>
+  <g transform="translate(200 250) scale(1.06) translate(-200 -250)">
+    <ellipse cx="200" cy="415" rx="115" ry="12" fill="#2a1a14" opacity=".12"/>
+        <rect x="100" y="165" width="200" height="235" rx="14" fill="url(#chanel-chance-set-liq)" stroke="#d6c7b2" stroke-width="2"/>
+        <rect x="188" y="165" width="24" height="235" fill="#c19a5b" opacity=".85"/>
+        <rect x="100" y="270" width="200" height="24" fill="#c19a5b" opacity=".85"/>
+        <rect x="126" y="220" width="148" height="42" rx="6" fill="#fff" opacity=".95" stroke="#e5dac8"/>
+        <text x="200" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2a1a14" letter-spacing="2">CHANEL</text>
+        <text x="200" y="253" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#6e5846">CHANCE</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<%# [ВЛАСНИЙ КОД] Зворотний зв'язок (завдання курсової №5) %>
+<% content_for :title, "Контакти" %>
+<div class="wrap narrow">
+  <h1>Зворотний зв'язок</h1>
+  <p class="muted">Маєте питання щодо аромату, замовлення чи доставки? Напишіть нам, і ми відповімо найближчим часом.</p>
+
+  <%= form_with model: @message, url: contact_path, class: "form" do |f| %>
+    <% if @message.errors.any? %>
+      <div class="flash flash-alert" role="alert">
+        <ul><% @message.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+    <%= f.label :name, "Ваше ім'я" %>
+    <%= f.text_field :name %>
+    <%= f.label :email, "Email для відповіді" %>
+    <%= f.email_field :email %>
+    <%= f.label :subject, "Тема" %>
+    <%= f.text_field :subject %>
+    <%= f.label :body, "Повідомлення" %>
+    <%= f.text_area :body, rows: 5 %>
+    <%= f.submit "Надіслати", class: "btn" %>
+  <% end %>
+
+  <h3>Наші контакти</h3>
+  <p>Тел.: <a href="tel:+380660000000">+38 (066) 000-00-00</a><br>Email: <a href="mailto:info@perfumeshop.example">info@perfumeshop.example</a><br>м. Івано-Франківськ<br>Щодня з 9:00 до 20:00</p>
+</div>

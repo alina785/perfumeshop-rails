@@ -1,0 +1,12 @@
+<%# [ВЛАСНИЙ КОД] Обране (UC-09) %>
+<% content_for :title, "Обране" %>
+<div class="wrap">
+  <h1>Обране</h1>
+  <% if @products.empty? %>
+    <p>У списку обраного поки що немає товарів.</p>
+  <% else %>
+    <div class="grid">
+      <%= render partial: "shared/product_card", collection: @products, as: :product %>
+    </div>
+  <% end %>
+</div>

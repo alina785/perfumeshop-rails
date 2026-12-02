@@ -1,0 +1,84 @@
+<%# [ВЛАСНИЙ КОД] Спільний шаблон (layout): шапка, повідомлення flash, підвал %>
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <title><%= [content_for(:title).presence, "Parfum Shop"].compact.join(" — ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <%= link_to "Parfum Shop", root_path, class: "logo" %>
+
+        <%= form_with url: products_path, method: :get, class: "search", data: { turbo: false } do %>
+          <%= label_tag :q, "Пошук", class: "sr-only" %>
+          <%= search_field_tag :q, params[:q], placeholder: "Пошук аромату або бренду" %>
+          <%= submit_tag "Шукати", name: nil %>
+        <% end %>
+
+        <nav class="main-nav" aria-label="Основна навігація">
+          <%= link_to "Каталог", products_path %>
+          <%= link_to "Бренди", brands_path %>
+          <%= link_to "Про нас", about_path %>
+          <%= link_to "Контакти", contact_path %>
+          <%= link_to "♡ Обране", favorites_path %>
+          <%= link_to "Кошик (#{cart_count})", cart_path, class: "cart-link" %>
+          <% if logged_in? %>
+            <%= link_to "Кабінет", profile_path %>
+            <%= link_to "Адмінпанель", admin_root_path if current_user.staff? %>
+            <%= button_to "Вийти", logout_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Вхід", login_path %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <% flash.each do |type, message| %>
+        <div class="wrap"><div class="flash flash-<%= type %>" role="status"><%= message %></div></div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h4>Parfum Shop</h4>
+          <p>Оригінальна парфумерія з доставкою по Україні.</p>
+          <p>Графік роботи: щодня з 9:00 до 20:00</p>
+        </div>
+        <div>
+          <h4>Контакти</h4>
+          <p>Тел.: <a class="footer-link" href="tel:+380660000000">+38 (066) 000-00-00</a></p>
+          <p>Email: <a class="footer-link" href="mailto:info@perfumeshop.example">info@perfumeshop.example</a></p>
+          <p>м. Івано-Франківськ</p>
+        </div>
+        <div>
+          <h4>Інформація</h4>
+          <p><%= link_to "Про нас", about_path %></p>
+          <p><%= link_to "Доставка й оплата", delivery_path %></p>
+          <p><%= link_to "Повернення", returns_path %></p>
+          <p><%= link_to "Зворотний зв'язок", contact_path %></p>
+        </div>
+        <div>
+          <h4>Ми в соцмережах</h4>
+          <p class="social-links">
+            <a class="footer-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (відкриється в новій вкладці)">Instagram</a>
+            <span aria-hidden="true">·</span>
+            <a class="footer-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (відкриється в новій вкладці)">Facebook</a>
+            <span aria-hidden="true">·</span>
+            <a class="footer-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram (відкриється в новій вкладці)">Telegram</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

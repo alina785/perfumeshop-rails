@@ -1,0 +1,91 @@
+<%# [ВЛАСНИЙ КОД] Картка товару: ноти, об'єми, відгуки, схожі товари %>
+<% content_for :title, "#{@product.brand.name} #{@product.name}" %>
+<div class="wrap product-page">
+  <div class="product-top">
+    <div class="product-gallery"><%= product_image(@product, size: "large") %></div>
+
+    <div class="product-info">
+      <p class="card-brand"><%= link_to @product.brand.name, products_path(brand_id: @product.brand_id) %></p>
+      <h1><%= @product.name %></h1>
+      <p class="muted"><%= Product::KINDS[@product.kind] %> · <%= Product::GENDERS[@product.gender] %><% if @product.family.present? %> · <%= @product.family %><% end %></p>
+      <p class="card-rating"><span aria-label="Рейтинг"><%= stars(@product.average_rating) %></span> <%= @product.average_rating %></p>
+      <p><%= @product.description %></p>
+
+      <% if [@product.notes_top, @product.notes_heart, @product.notes_base].any?(&:present?) %>
+        <h3>Піраміда нот</h3>
+        <ul class="notes">
+          <% if @product.notes_top.present? %><li><strong>Верхні:</strong> <%= @product.notes_top %></li><% end %>
+          <% if @product.notes_heart.present? %><li><strong>Серцеві:</strong> <%= @product.notes_heart %></li><% end %>
+          <% if @product.notes_base.present? %><li><strong>Базові:</strong> <%= @product.notes_base %></li><% end %>
+        </ul>
+      <% end %>
+
+      <%= form_with url: add_cart_path, method: :post, class: "buy-form" do %>
+        <fieldset>
+          <legend>Об'єм</legend>
+          <% first_available = @product.variants.find { |v| v.stock > 0 } %>
+          <% @product.variants.each do |v| %>
+            <label class="variant <%= "variant-out" if v.stock <= 0 %>">
+              <%= radio_button_tag :variant_id, v.id, v == first_available, disabled: v.stock <= 0, id: "variant_#{v.id}" %>
+              <%= v.volume %> мл — <%= money(v.price) %>
+              <% if v.stock <= 0 %>(немає в наявності)<% else %><small>залишок: <%= v.stock %></small><% end %>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <% if first_available %>
+          <label for="quantity">Кількість</label>
+          <%= number_field_tag :quantity, 1, min: 1, max: 20, id: "quantity" %>
+          <%= submit_tag "У кошик", name: nil, class: "btn" %>
+        <% else %>
+          <p class="badge badge-out">Немає в наявності</p>
+          <%= submit_tag "У кошик", name: nil, class: "btn", disabled: true %>
+        <% end %>
+      <% end %>
+
+      <% if favorite?(@product) %>
+        <%= button_to "♥ В обраному", favorite_path(@product.id), method: :delete, class: "btn btn-ghost" %>
+      <% else %>
+        <%= button_to "♡ В обране", favorites_path(product_id: @product.id), method: :post, class: "btn btn-ghost" %>
+      <% end %>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Відгуки</h2>
+    <% if @reviews.empty? %>
+      <p class="muted">Поки що відгуків немає.</p>
+    <% end %>
+    <% @reviews.each do |review| %>
+      <div class="review">
+        <strong><%= review.user.first_name %></strong>
+        <span aria-label="Оцінка"><%= stars(review.rating) %></span>
+        <p><%= review.body %></p>
+      </div>
+    <% end %>
+
+    <% if @can_review %>
+      <%= form_with model: Review.new, url: product_reviews_path(@product), class: "review-form" do |f| %>
+        <h3>Залишити відгук</h3>
+        <%= f.label :rating, "Оцінка" %>
+        <%= f.select :rating, (1..5).to_a.reverse.map { |n| ["#{n} з 5", n] } %>
+        <%= f.label :body, "Ваш відгук" %>
+        <%= f.text_area :body, rows: 3 %>
+        <%= f.submit "Надіслати відгук", class: "btn" %>
+      <% end %>
+    <% elsif logged_in? %>
+      <p class="muted">Відгук можна залишити після отримання замовлення з цим товаром.</p>
+    <% else %>
+      <p class="muted"><%= link_to "Увійдіть", login_path %>, щоб залишити відгук після покупки.</p>
+    <% end %>
+  </section>
+
+  <% if @similar.any? %>
+    <section class="section">
+      <h2>Схожі товари</h2>
+      <div class="grid">
+        <%= render partial: "shared/product_card", collection: @similar, as: :product %>
+      </div>
+    </section>
+  <% end %>
+</div>

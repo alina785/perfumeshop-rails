@@ -1,0 +1,31 @@
+<%# [ВЛАСНИЙ КОД] Особистий кабінет: профіль і зміна пароля (UC-11) %>
+<% content_for :title, "Особистий кабінет" %>
+<div class="wrap narrow">
+  <h1>Особистий кабінет</h1>
+  <p class="account-menu">
+    <%= link_to "Мої замовлення", orders_path %> ·
+    <%= link_to "Обране", favorites_path %>
+  </p>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "form" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash flash-alert" role="alert">
+        <ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+    <p class="muted">Email: <%= @user.email %></p>
+    <%= f.label :first_name, "Ім'я" %>
+    <%= f.text_field :first_name %>
+    <%= f.label :last_name, "Прізвище" %>
+    <%= f.text_field :last_name %>
+    <%= f.label :phone, "Телефон" %>
+    <%= f.text_field :phone %>
+    <h3>Зміна пароля</h3>
+    <p class="muted">Залиште поля порожніми, якщо пароль змінювати не потрібно.</p>
+    <%= f.label :password, "Новий пароль" %>
+    <%= f.password_field :password %>
+    <%= f.label :password_confirmation, "Підтвердження нового пароля" %>
+    <%= f.password_field :password_confirmation %>
+    <%= f.submit "Зберегти", class: "btn" %>
+  <% end %>
+</div>

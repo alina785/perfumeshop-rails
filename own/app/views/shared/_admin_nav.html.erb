@@ -1,0 +1,9 @@
+<%# [ВЛАСНИЙ КОД] Меню адмінпанелі (SRS 4.1.2): адміністратор бачить додаткові пункти %>
+<nav class="admin-nav" aria-label="Адмінпанель">
+  <%= link_to "Огляд", admin_root_path %>
+  <%= link_to "Товари", admin_products_path %>
+  <%= link_to "Замовлення", admin_orders_path %>
+  <%= link_to "Відгуки", admin_reviews_path %>
+  <%= link_to "Звернення", admin_contact_messages_path %>
+  <%= link_to "Користувачі й ролі", admin_users_path if current_user.admin? %>
+</nav>

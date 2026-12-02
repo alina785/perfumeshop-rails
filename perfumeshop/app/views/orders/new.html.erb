@@ -1,0 +1,68 @@
+<%# [ВЛАСНИЙ КОД] Оформлення замовлення: вибір доставки (№6) і оплата (№7) %>
+<% content_for :title, "Оформлення замовлення" %>
+<div class="wrap narrow">
+  <h1>Оформлення замовлення</h1>
+
+  <%= form_with model: @order, url: orders_path, class: "form" do |f| %>
+    <% if @order.errors.any? %>
+      <div class="flash flash-alert" role="alert">
+        <ul><% @order.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+
+    <h3>Контактні дані</h3>
+    <%= f.label :contact_name, "Ім'я та прізвище" %>
+    <%= f.text_field :contact_name %>
+    <%= f.label :contact_phone, "Телефон" %>
+    <%= f.text_field :contact_phone, placeholder: "+380XXXXXXXXX" %>
+    <%= f.label :contact_email, "Email" %>
+    <%= f.email_field :contact_email %>
+
+    <h3>Спосіб доставки</h3>
+    <% Order::DELIVERY_TYPES.each do |key, label| %>
+      <label class="choice"><%= f.radio_button :delivery_type, key %> <%= label %></label>
+    <% end %>
+    <p class="muted">Безкоштовна доставка від <%= money(Order::FREE_SHIPPING_FROM) %>, інакше <%= money(Order::SHIPPING_COST) %>. Самовивіз безкоштовний.</p>
+    <%= f.label :city, "Місто (крім самовивозу)" %>
+    <%= f.text_field :city %>
+    <%= f.label :delivery_point, "Відділення служби доставки або адреса кур'єра" %>
+    <%= f.text_field :delivery_point %>
+
+    <h3>Спосіб оплати</h3>
+    <% Order::PAYMENT_METHODS.each do |key, label| %>
+      <label class="choice"><%= f.radio_button :payment_method, key %> <%= label %></label>
+    <% end %>
+    <p class="muted">Оплата при отриманні доступна для доставки, готівкою — лише для самовивозу, карткою — для будь-якого способу.</p>
+
+    <fieldset class="card-box">
+      <legend>Дані картки (демо-режим, заповніть лише для оплати карткою)</legend>
+      <%= label_tag :card_number, "Номер картки" %>
+      <%= text_field_tag :card_number, nil, placeholder: "4242 4242 4242 4242", autocomplete: "off", inputmode: "numeric" %>
+      <div class="price-row">
+        <div>
+          <%= label_tag :card_expiry, "Термін дії (ММ/РР)" %>
+          <%= text_field_tag :card_expiry, nil, placeholder: "12/30", autocomplete: "off" %>
+        </div>
+        <div>
+          <%= label_tag :card_cvv, "CVV" %>
+          <%= password_field_tag :card_cvv, nil, placeholder: "123", autocomplete: "off", maxlength: 3 %>
+        </div>
+      </div>
+      <p class="muted">Це навчальна імітація оплати: дані картки лише перевіряються на коректність і ніде не зберігаються.</p>
+    </fieldset>
+
+    <%= f.label :comment, "Коментар до замовлення" %>
+    <%= f.text_area :comment, rows: 2 %>
+
+    <h3>Ваше замовлення</h3>
+    <ul>
+      <% cart_lines.each do |variant, qty| %>
+        <li><%= variant.product.brand.name %> <%= variant.product.name %>, <%= variant.volume %> мл × <%= qty %> = <%= money(variant.price * qty) %></li>
+      <% end %>
+    </ul>
+    <p>Сума товарів: <strong><%= money(cart_subtotal) %></strong></p>
+    <p class="muted">Вартість доставки буде додана автоматично.</p>
+
+    <%= f.submit "Підтвердити замовлення", class: "btn" %>
+  <% end %>
+</div>

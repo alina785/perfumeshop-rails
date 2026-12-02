@@ -1,0 +1,47 @@
+<%# [ВЛАСНИЙ КОД] Кошик: список позицій, зміна кількості, підсумок %>
+<% content_for :title, "Кошик" %>
+<div class="wrap">
+  <h1>Кошик</h1>
+
+  <% if cart_lines.empty? %>
+    <p>Ваш кошик порожній.</p>
+    <%= link_to "Перейти до каталогу", products_path, class: "btn" %>
+  <% else %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Товар</th><th>Об'єм</th><th>Ціна</th><th>Кількість</th><th>Сума</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% cart_lines.each do |variant, qty| %>
+            <tr>
+              <td><%= link_to "#{variant.product.brand.name} #{variant.product.name}", product_path(variant.product) %></td>
+              <td><%= variant.volume %> мл</td>
+              <td><%= money(variant.price) %></td>
+              <td>
+                <%= form_with url: update_item_cart_path, method: :patch, class: "inline-form" do %>
+                  <%= hidden_field_tag :variant_id, variant.id %>
+                  <%= number_field_tag :quantity, qty, min: 0, max: variant.stock, "aria-label": "Кількість" %>
+                  <%= submit_tag "Оновити", name: nil, class: "btn btn-small" %>
+                <% end %>
+              </td>
+              <td><%= money(variant.price * qty) %></td>
+              <td><%= button_to "Видалити", remove_item_cart_path(variant_id: variant.id), method: :delete, class: "btn btn-ghost btn-small" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% shipping = Order.shipping_for("nova_poshta", cart_subtotal) %>
+    <div class="summary">
+      <p>Проміжна сума: <strong><%= money(cart_subtotal) %></strong></p>
+      <p class="muted">Доставка безкоштовна від <%= money(Order::FREE_SHIPPING_FROM) %>, інакше <%= money(Order::SHIPPING_COST) %>. Самовивіз безкоштовний.</p>
+      <p>Орієнтовно разом із доставкою: <strong><%= money(cart_subtotal + shipping) %></strong></p>
+      <div class="actions">
+        <%= link_to "Оформити замовлення", new_order_path, class: "btn" %>
+        <%= button_to "Очистити кошик", clear_cart_path, method: :delete, class: "btn btn-ghost" %>
+      </div>
+    </div>
+  <% end %>
+</div>

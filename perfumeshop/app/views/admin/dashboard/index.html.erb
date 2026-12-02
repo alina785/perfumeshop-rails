@@ -1,0 +1,27 @@
+<%# [ВЛАСНИЙ КОД] Огляд адмінпанелі, статистика (лише адміністратор) %>
+<% content_for :title, "Адмінпанель" %>
+<div class="wrap">
+  <h1>Адмінпанель</h1>
+  <%= render "shared/admin_nav" %>
+
+  <div class="stat-grid">
+    <% Order::STATUSES.each do |key, label| %>
+      <div class="stat"><span><%= label %></span><strong><%= @counts[key].to_i %></strong></div>
+    <% end %>
+    <div class="stat"><span>Відгуки на модерації</span><strong><%= @pending_reviews %></strong></div>
+    <div class="stat"><span>Нові звернення</span><strong><%= @new_messages %></strong></div>
+    <div class="stat"><span>Товарів у каталозі</span><strong><%= @products_count %></strong></div>
+  </div>
+
+  <% if current_user.admin? %>
+    <h2>Статистика</h2>
+    <p>Замовлень (без скасованих): <strong><%= @orders_total %></strong></p>
+    <p>Дохід: <strong><%= money(@revenue) %></strong></p>
+    <h3>Топ-товари</h3>
+    <ol>
+      <% @top_items.each do |name, qty| %>
+        <li><%= name %> — <%= qty %> шт.</li>
+      <% end %>
+    </ol>
+  <% end %>
+</div>

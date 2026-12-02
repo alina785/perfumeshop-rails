@@ -1,0 +1,75 @@
+<%# [ВЛАСНИЙ КОД] Каталог: бічна панель фільтрів, сортування, пагінація (SRS 4.1.2) %>
+<% content_for :title, "Каталог" %>
+<div class="wrap catalog">
+  <aside class="filters">
+    <details open>
+      <summary>Фільтри</summary>
+      <%= form_with url: products_path, method: :get, data: { turbo: false } do %>
+        <%= hidden_field_tag :q, params[:q] if params[:q].present? %>
+
+        <fieldset>
+          <legend>Стать</legend>
+          <% Product::GENDERS.each do |key, label| %>
+            <label><%= check_box_tag "gender[]", key, Array(params[:gender]).include?(key), id: "gender_#{key}" %> <%= label %></label>
+          <% end %>
+        </fieldset>
+
+        <label for="kind">Тип аромату</label>
+        <%= select_tag :kind, options_for_select([["Усі", ""]] + Product::KINDS.invert.to_a, params[:kind]) %>
+
+        <label for="brand_id">Бренд</label>
+        <%= select_tag :brand_id, options_for_select([["Усі", ""]] + @brands.map { |b| [b.name, b.id.to_s] }, params[:brand_id].to_s) %>
+
+        <label for="family">Родина аромату</label>
+        <%= select_tag :family, options_for_select([["Усі", ""]] + Product::FAMILIES.map { |f| [f, f] }, params[:family]) %>
+
+        <label for="volume">Об'єм</label>
+        <%= select_tag :volume, options_for_select([["Усі", ""]] + @volumes.map { |v| ["#{v} мл", v.to_s] }, params[:volume].to_s) %>
+
+        <fieldset>
+          <legend>Ціна, грн</legend>
+          <div class="price-row">
+            <%= number_field_tag :price_min, params[:price_min], min: 0, placeholder: "від", "aria-label": "Ціна від" %>
+            <%= number_field_tag :price_max, params[:price_max], min: 0, placeholder: "до", "aria-label": "Ціна до" %>
+          </div>
+        </fieldset>
+
+        <label><%= check_box_tag :in_stock, "1", params[:in_stock] == "1" %> Тільки в наявності</label>
+
+        <label for="sort">Сортування</label>
+        <%= select_tag :sort, options_for_select([["Новизна", "new"], ["Ціна: від дешевих", "price_asc"],
+                                                   ["Ціна: від дорогих", "price_desc"], ["Рейтинг", "rating"]], params[:sort]) %>
+
+        <div class="filter-buttons">
+          <%= submit_tag "Застосувати", name: nil, class: "btn" %>
+          <%= link_to "Скинути", products_path, class: "btn btn-ghost" %>
+        </div>
+      <% end %>
+    </details>
+  </aside>
+
+  <section class="results">
+    <h1>Каталог</h1>
+    <p class="muted">Знайдено товарів: <%= @total %><% if params[:q].present? %> за запитом «<%= params[:q] %>»<% end %></p>
+
+    <% if @products.empty? %>
+      <p>Нічого не знайдено. Спробуйте змінити фільтри.</p>
+    <% else %>
+      <div class="grid">
+        <%= render partial: "shared/product_card", collection: @products, as: :product %>
+      </div>
+    <% end %>
+
+    <% if @pages > 1 %>
+      <nav class="pagination" aria-label="Сторінки">
+        <% (1..@pages).each do |n| %>
+          <% if n == @page %>
+            <span class="current"><%= n %></span>
+          <% else %>
+            <%= link_to n, products_path(request.query_parameters.merge(page: n)) %>
+          <% end %>
+        <% end %>
+      </nav>
+    <% end %>
+  </section>
+</div>

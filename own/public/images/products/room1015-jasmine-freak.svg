@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Room 1015 Jasmine Freak">
+  <defs>
+    <linearGradient id="room1015-jasmine-freak-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f6f3"/>
+      <stop offset="100%" stop-color="#eceae4"/>
+    </linearGradient>
+    <linearGradient id="room1015-jasmine-freak-liq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5c2d1"/>
+      <stop offset="100%" stop-color="#dc88a2"/>
+    </linearGradient>
+    <linearGradient id="room1015-jasmine-freak-glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="75%" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".6"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#room1015-jasmine-freak-bg)"/>
+  <g transform="translate(200 250) scale(1.06) translate(-200 -250)">
+    <ellipse cx="200" cy="416" rx="86" ry="10" fill="#2a1a14" opacity=".13"/>
+        <rect x="184" y="128" width="32" height="24" rx="4" fill="#c19a5b"/>
+        <rect x="168" y="96" width="64" height="36" rx="8" fill="#2e2428"/>
+        <circle cx="200" cy="276" r="118" fill="url(#room1015-jasmine-freak-liq)" stroke="#d8cfc2" stroke-width="2"/>
+        <circle cx="200" cy="276" r="114" fill="url(#room1015-jasmine-freak-glass)" opacity=".35"/>
+        <rect x="138" y="252" width="124" height="48" rx="6" fill="#ffffff" opacity=".92" stroke="#e5dac8"/>
+        <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="10.5" fill="#241a14" letter-spacing="2">ROOM 1015</text>
+        <text x="200" y="289" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" fill="#241a14" opacity=".85">JASMINE FREAK</text>
+  </g>
+</svg>

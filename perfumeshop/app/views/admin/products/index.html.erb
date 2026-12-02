@@ -1,0 +1,34 @@
+<%# [ВЛАСНИЙ КОД] Таблиця товарів з кнопками «Редагувати» й «Видалити» %>
+<% content_for :title, "Товари" %>
+<div class="wrap">
+  <h1>Товари</h1>
+  <%= render "shared/admin_nav" %>
+  <p><%= link_to "Додати товар", new_admin_product_path, class: "btn" %></p>
+
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>ID</th><th>Бренд</th><th>Назва</th><th>Тип</th><th>Об'єми / ціни / залишки</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+        <% @products.each do |product| %>
+          <tr>
+            <td><%= product.id %></td>
+            <td><%= product.brand.name %></td>
+            <td><%= product.name %></td>
+            <td><%= Product::KINDS[product.kind] %></td>
+            <td>
+              <% product.variants.each do |v| %>
+                <div><%= v.volume %> мл — <%= money(v.price) %> (<%= v.stock %> шт.)</div>
+              <% end %>
+            </td>
+            <td><%= product.archived ? "Архів" : "Активний" %></td>
+            <td class="row-actions">
+              <%= link_to "Редагувати", edit_admin_product_path(product), class: "btn btn-small" %>
+              <%= button_to "Видалити", admin_product_path(product), method: :delete, class: "btn btn-ghost btn-small",
+                            data: { turbo_confirm: "Видалити товар? Якщо він є в замовленнях, його буде архівовано." } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

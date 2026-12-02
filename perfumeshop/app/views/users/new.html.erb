@@ -1,0 +1,26 @@
+<%# [ВЛАСНИЙ КОД] Реєстрація (UC-01) %>
+<% content_for :title, "Реєстрація" %>
+<div class="wrap narrow">
+  <h1>Реєстрація</h1>
+  <%= form_with model: @user, url: register_path, class: "form" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="flash flash-alert" role="alert">
+        <ul><% @user.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+    <%= f.label :first_name, "Ім'я" %>
+    <%= f.text_field :first_name %>
+    <%= f.label :last_name, "Прізвище" %>
+    <%= f.text_field :last_name %>
+    <%= f.label :email, "Email" %>
+    <%= f.email_field :email %>
+    <%= f.label :phone, "Телефон" %>
+    <%= f.text_field :phone, placeholder: "+380XXXXXXXXX" %>
+    <%= f.label :password, "Пароль (мінімум 8 символів, літери й цифри)" %>
+    <%= f.password_field :password %>
+    <%= f.label :password_confirmation, "Підтвердження пароля" %>
+    <%= f.password_field :password_confirmation %>
+    <%= f.submit "Зареєструватися", class: "btn" %>
+  <% end %>
+  <p>Вже є обліковий запис? <%= link_to "Увійти", login_path %></p>
+</div>

@@ -1,0 +1,52 @@
+# [ВЛАСНИЙ КОД] Українські повідомлення про помилки валідації
+uk:
+  errors:
+    format: "%{attribute}: %{message}"
+    messages:
+      blank: "обов'язкове поле"
+      present: "має бути порожнім"
+      taken: "уже використовується"
+      invalid: "має неправильний формат"
+      too_short: "закоротке (мінімум %{count} символів)"
+      too_long: "задовге (максимум %{count} символів)"
+      confirmation: "не збігається з підтвердженням"
+      inclusion: "має недопустиме значення"
+      not_a_number: "має бути числом"
+      not_an_integer: "має бути цілим числом"
+      greater_than: "має бути більше за %{count}"
+      greater_than_or_equal_to: "має бути не менше %{count}"
+      less_than_or_equal_to: "має бути не більше %{count}"
+      required: "обов'язкове поле"
+  activerecord:
+    attributes:
+      user:
+        first_name: "Ім'я"
+        last_name: "Прізвище"
+        email: "Email"
+        phone: "Телефон"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+      order:
+        contact_name: "Ім'я"
+        contact_phone: "Телефон"
+        contact_email: "Email"
+        delivery_type: "Спосіб отримання"
+        city: "Місто"
+        delivery_point: "Відділення або адреса"
+        payment_method: "Спосіб оплати"
+      product:
+        name: "Назва"
+        brand: "Бренд"
+        gender: "Стать"
+        kind: "Тип"
+        variants: "Об'єми"
+      variant:
+        volume: "Об'єм"
+        price: "Ціна"
+        stock: "Залишок"
+      review:
+        rating: "Оцінка"
+        body: "Текст відгуку"
+        user_id: "Відгук"
+      brand:
+        name: "Назва"

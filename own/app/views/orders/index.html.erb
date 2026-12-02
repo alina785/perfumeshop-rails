@@ -1,0 +1,24 @@
+<%# [ВЛАСНИЙ КОД] Історія замовлень клієнта %>
+<% content_for :title, "Мої замовлення" %>
+<div class="wrap">
+  <h1>Мої замовлення</h1>
+  <% if @orders.empty? %>
+    <p>Замовлень ще немає.</p>
+  <% else %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Номер</th><th>Дата</th><th>Статус</th><th>Сума</th></tr></thead>
+        <tbody>
+          <% @orders.each do |order| %>
+            <tr>
+              <td><%= link_to order.number, order_path(order) %></td>
+              <td><%= order.created_at.strftime("%d.%m.%Y") %></td>
+              <td><%= status_badge(order.status) %></td>
+              <td><%= money(order.total) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
